@@ -38,14 +38,16 @@ Prestige upgrades and ascension, achievements and statistics, and auto-play stay
 
 ## Install
 
-Build from WSL with [cargo-xwin](https://github.com/rust-cross/cargo-xwin) (Rust 1.89 or later), then install:
+Build the provider with Rust 1.89 or later, then install, from the collection folder on Windows:
 
-```sh
-cargo xwin build --release --target x86_64-pc-windows-msvc --manifest-path solaris/provider/Cargo.toml
-python3 -B solaris/install.py --windows-home /mnt/c/Users/<WindowsUser>
+```powershell
+cargo build --release --locked --manifest-path solaris\provider\Cargo.toml
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 solaris
 ```
 
-The installer writes the applet and the provider to Illium's `applets/solaris/`, points `command` at the provider's Windows path, and puts the applet first in the drawer, or last in `right` without a drawer. The previous `bar.toml` is backed up under `~/.local/state/illium-applet-collection/backups/`. It refuses to overwrite an existing installation; to upgrade, replace `solaris-applet.exe`, `view.slint` and `icon.svg` by hand.
+A provider cross-compiled with [cargo-xwin](https://github.com/rust-cross/cargo-xwin) (`--target x86_64-pc-windows-msvc`) is found too; `-Provider` selects any other executable.
+
+The installer writes the applet and the provider to Illium's `applets/solaris/`, points `command` at the provider's Windows path, and puts the applet first in the drawer, or last in `right` without a drawer. The previous `bar.toml` is backed up under `%LOCALAPPDATA%\Illium\applet-collection\backups\`. It refuses to overwrite an existing installation; to upgrade, replace `solaris-applet.exe`, `view.slint` and `icon.svg` by hand.
 
 To play the full game on the same save, build `solaris.exe` the same way from the Solaris repository and run it in any Windows terminal.
 
@@ -53,5 +55,4 @@ To play the full game on the same save, build `solaris.exe` the same way from th
 
 ```sh
 cargo test --manifest-path solaris/provider/Cargo.toml
-python3 -B -m unittest discover -s solaris/tests
 ```

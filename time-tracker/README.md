@@ -42,19 +42,19 @@ The view sends `start` or `stop` rather than a toggle, so a click on a popup sho
 
 Set `[settings] store` to keep the history elsewhere, a synchronised folder for instance.
 
-## Install from WSL
+## Install
 
-```sh
-cd ~/dev/illium-project/illium-applet-collection
-python3 -B time-tracker/install.py --windows-home /mnt/c/Users/<WindowsUser>
+From the collection folder, on Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 time-tracker
 ```
 
-The installer refuses to overwrite an existing installation, backs up `bar.toml` under `~/.local/state/illium-applet-collection/backups/`, copies the applet to Windows `~/.config/illium/applets/time-tracker/` and puts `time-tracker` in the bar's `right` array, just after the drawer chevron (first when there is no drawer). Pass `--config-home` for a `ILLIUM_CONFIG_HOME` override. To remove it, delete `time-tracker` from the bar and remove the applet directory; the history survives, since it lives outside the configuration.
+The installer refuses to overwrite an existing installation, backs up `bar.toml` under `%LOCALAPPDATA%\Illium\applet-collection\backups\`, copies the applet to `%USERPROFILE%\.config\illium\applets\time-tracker\` and puts `time-tracker` in the bar's `right` array, just after the drawer chevron (first when there is no drawer). `ILLIUM_CONFIG_HOME` is honored; `-ConfigHome` overrides it. To remove it, delete `time-tracker` from the bar and remove the applet directory; the history survives, since it lives outside the configuration.
 
 ## Tests
 
 ```sh
-python3 -B -m unittest discover -s time-tracker/tests -v
 powershell -NoProfile -ExecutionPolicy Bypass -File time-tracker/tests/provider.ps1
 xvfb-run -a python3 time-tracker/tests/preview.py /tmp/time-tracker-preview   # optional, renders the view
 ```

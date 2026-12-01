@@ -44,23 +44,14 @@ Read-only diagnostics: `activity-monitor.exe --diagnose` reports per-collector m
 
 Requires Rust 1.89+ to build. The installed executable requires no Rust, Python or PowerShell runtime.
 
-On Windows, from `collector/`:
+From the collection folder, on Windows:
 
 ```powershell
-cargo build --release --locked
+cargo build --release --locked --manifest-path activity-monitor\collector\Cargo.toml
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 activity-monitor
 ```
 
-From WSL with cargo-xwin and the same cross toolchain used for Illium:
-
-```sh
-cd activity-monitor/collector
-PATH="$HOME/.local/llvm19/bin:$PATH" cargo xwin build \
-  --target x86_64-pc-windows-msvc --release --locked
-cd ..
-python3 -B install.py --config /mnt/c/Users/YOUR_USER/.config/illium
-```
-
-Use the actual Windows `ILLIUM_CONFIG_HOME` if overridden. Python 3.11+ is only needed for this WSL installer. It validates the PE architecture, stages the complete applet outside the watched configuration tree, writes an absolute Windows provider command, saves `bar.toml` under `~/.local/state/illium-applet-collection/backups/activity-install-*`, then replaces CPU/memory entries with one `activity-monitor` at the first replaced position. Other bar entries, comments outside the changed arrays, theme, wallpaper and Claude configuration remain untouched. Complex/multiline arrays are refused instead of reformatted. An existing applet is never overwritten. No Illium rebuild/restart is needed.
+A collector cross-compiled with cargo-xwin (`--target x86_64-pc-windows-msvc`) is found too; `-Provider` selects any other executable. `ILLIUM_CONFIG_HOME` is honored and `-ConfigHome` overrides it. The installer validates the PE architecture, stages the complete applet outside the watched configuration tree, writes an absolute Windows provider command, saves `bar.toml` under `%LOCALAPPDATA%\Illium\applet-collection\backups\activity-monitor-*`, then replaces CPU/memory entries with one `activity-monitor` at the first replaced position. Other bar entries, comments outside the changed arrays, theme, wallpaper and Claude configuration remain untouched. Complex/multiline arrays are refused instead of reformatted. An existing applet is never overwritten. No Illium rebuild/restart is needed.
 
 For a manual Windows installation, copy `applet.toml`, `view.slint`, `icon.svg`, `README.md`, `LICENSE` and the built `activity-monitor.exe` to the applet directory. Set `command` to the executable's **absolute Windows path**, back up `bar.toml`, then replace its `cpu`/`memory` entries with `activity-monitor`.
 
@@ -85,7 +76,6 @@ cargo test --locked
 PATH="$HOME/.local/llvm19/bin:$PATH" cargo xwin clippy \
   --target x86_64-pc-windows-msvc --all-targets --locked -- -D warnings
 cd ..
-python3 -B -m unittest discover -s tests -v
 xvfb-run -a python3 -B tests/preview.py /tmp/activity-preview
 ```
 

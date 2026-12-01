@@ -14,7 +14,6 @@ implications still need investigation. Proton Mail Bridge does not supply calend
 - Windows PowerShell 5.1 (included in Windows).
 - Classic Outlook, with a working profile/default calendar. The new Outlook alone
   does not expose this COM API. Enterprise security policy can restrict COM/body access.
-- Python 3.11+ in WSL for installation only.
 
 No administrator rights, Scoop package, Graph application, Azure CLI token, WSL relay,
 permanent helper service or additional PowerShell module is needed at runtime.
@@ -24,13 +23,13 @@ must be handled in Outlook itself. A timeout never means an empty calendar.
 
 ## Install or update
 
-From the collection repository, in WSL:
+From the collection folder, on Windows:
 
-```sh
-python3 -B calendar-agenda/install.py --windows-home /mnt/c/Users/<WindowsUser>
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 calendar-agenda
 ```
 
-Alternatively use `--config-home /path/to/.config/illium`.
+`ILLIUM_CONFIG_HOME` is honored; `-ConfigHome` overrides it.
 The installer backs up `bar.toml` and an existing applet outside the watched config
 folder, then adds `calendar-agenda` before `wifi` in the right section (or at its end).
 An existing reference in any section stays where it is. Repeating an unchanged
@@ -176,7 +175,6 @@ without embedded credentials, are launchable. Arbitrary connector URLs are not e
 No private calendar is read by the default tests:
 
 ```sh
-python3 -B -m unittest discover -s calendar-agenda/tests -p 'test_*.py'
 pwsh -NoProfile -File calendar-agenda/tests/provider.ps1
 pwsh -NoProfile -File calendar-agenda/tests/model.ps1
 pwsh -NoProfile -File calendar-agenda/tests/outlook.ps1

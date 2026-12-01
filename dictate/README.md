@@ -18,18 +18,18 @@ The provider runs `illium-dictate.exe --status`, `--load` or `--unload`, which t
 
 Set `[settings] executable` in the installed `applet.toml` when `illium-dictate.exe` is not under `%LOCALAPPDATA%\Programs\Illium`.
 
-## Install from WSL
+## Install
 
-```sh
-cd ~/dev/illium-applet-collection
-python3 -B dictate/install.py --windows-home /mnt/c/Users/<WindowsUser>
+From the collection folder, on Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 dictate
 ```
 
-The installer refuses to overwrite an existing installation, backs up `bar.toml` under `~/.local/state/illium-applet-collection/backups/`, copies the applet to Windows `~/.config/illium/applets/dictate/` and inserts `dictate` right before `wifi` in the bar's `right` array, with the hardware indicators (at its end when that module is absent). Pass `--config-home` for a `ILLIUM_CONFIG_HOME` override. To remove it, delete `dictate` from the bar and remove the applet directory.
+The installer refuses to overwrite an existing installation, backs up `bar.toml` under `%LOCALAPPDATA%\Illium\applet-collection\backups\`, copies the applet to `%USERPROFILE%\.config\illium\applets\dictate\` and inserts `dictate` right before `wifi` in the bar's `right` array, with the hardware indicators (at its end when that module is absent). `ILLIUM_CONFIG_HOME` is honored; `-ConfigHome` overrides it. To remove it, delete `dictate` from the bar and remove the applet directory.
 
 ## Tests
 
 ```sh
-python3 -B -m unittest discover -s dictate/tests -v
 powershell -NoProfile -ExecutionPolicy Bypass -File dictate/tests/provider.ps1
 ```

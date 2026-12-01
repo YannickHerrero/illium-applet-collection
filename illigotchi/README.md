@@ -70,30 +70,19 @@ No sound assets, sound settings, playback calls or system notifications are incl
 
 ## Build and install
 
-Build once with Rust 1.89+; the installed applet needs no Rust or Python runtime.
-
-On Windows, from `provider/`:
+Build once with Rust 1.89+; the installed applet needs no Rust runtime. From the collection folder, on Windows:
 
 ```powershell
-cargo build --release --locked
+cargo build --release --locked --manifest-path illigotchi\provider\Cargo.toml
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 illigotchi
 ```
 
-From WSL with cargo-xwin and Illium's cross-toolchain:
-
-```sh
-cd illigotchi/provider
-PATH="$HOME/.local/llvm19/bin:$PATH" cargo xwin build \
-  --target x86_64-pc-windows-msvc --release --locked
-cd ..
-python3 -B install.py --windows-home /mnt/c/Users/YOUR_USER
-```
-
-For a custom `ILLIUM_CONFIG_HOME`, use `--config /mnt/c/path/to/illium` instead. Optional `--binary` selects an already-built Windows x86-64 executable; `--windows-config` overrides `wslpath -w` conversion. The installer requires Python 3.11+.
+A provider cross-compiled with cargo-xwin (`--target x86_64-pc-windows-msvc`) is found too. `ILLIUM_CONFIG_HOME` is honored and `-ConfigHome` overrides it; `-Provider` selects an already-built Windows x86-64 executable.
 
 The installer:
 
 1. Validates the provider's Windows PE architecture and bar configuration.
-2. Backs up the exact `bar.toml` to `~/.local/state/illium-applet-collection/backups/illigotchi-install-*`.
+2. Backs up the exact `bar.toml` to `%LOCALAPPDATA%\Illium\applet-collection\backups\illigotchi-*`.
 3. Stages the complete applet outside the watched config tree, then publishes `applets/illigotchi/`.
 4. Sets an absolute Windows executable path and inserts `illigotchi` immediately before `workspaces` in the bar's `left` array (at the start if no workspace group is configured).
 
@@ -129,7 +118,6 @@ cargo clippy --all-targets --locked -- -D warnings
 PATH="$HOME/.local/llvm19/bin:$PATH" cargo xwin clippy \
   --target x86_64-pc-windows-msvc --all-targets --locked -- -D warnings
 cd ..
-python3 -B -m unittest discover -s tests -v
 xvfb-run -a python3 -B tests/preview.py /tmp/illigotchi-preview
 ```
 

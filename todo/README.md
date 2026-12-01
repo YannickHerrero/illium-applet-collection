@@ -28,14 +28,15 @@ Each action starts a PowerShell process, which takes a few hundred milliseconds,
 
 Set `[settings] store` in the installed `applet.toml` to keep the task file elsewhere, a synchronised folder for instance.
 
-## Install from WSL
+## Install
 
-```sh
-cd ~/dev/illium-applet-collection
-python3 -B todo/install.py --windows-home /mnt/c/Users/<WindowsUser>
+From the collection folder, on Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 todo
 ```
 
-The installer refuses to overwrite an existing installation, backs up `bar.toml` under `~/.local/state/illium-applet-collection/backups/`, copies the applet to Windows `~/.config/illium/applets/todo/` and puts `todo` first in the bar's `drawer` array, behind the chevron. A bar without a drawer gets it in `right` instead, before `claude-usage`, or at the end when that module is absent. Pass `--config-home` for a `ILLIUM_CONFIG_HOME` override. To remove it, delete `todo` from the bar and remove the applet directory; the task file survives, since it lives outside the configuration.
+The installer refuses to overwrite an existing installation, backs up `bar.toml` under `%LOCALAPPDATA%\Illium\applet-collection\backups\`, copies the applet to `%USERPROFILE%\.config\illium\applets\todo\` and puts `todo` first in the bar's `drawer` array, behind the chevron. A bar without a drawer gets it in `right` instead, before `claude-usage`, or at the end when that module is absent. `ILLIUM_CONFIG_HOME` is honored; `-ConfigHome` overrides it. To remove it, delete `todo` from the bar and remove the applet directory; the task file survives, since it lives outside the configuration.
 
 ## Keyboard
 
@@ -44,7 +45,6 @@ The popup takes the keyboard focus, as the Wi-Fi panel does, so the global Alt c
 ## Tests
 
 ```sh
-python3 -B -m unittest discover -s todo/tests -v
 powershell -NoProfile -ExecutionPolicy Bypass -File todo/tests/provider.ps1
 xvfb-run -a python3 todo/tests/preview.py /tmp/todo-preview   # optional, renders the view
 ```
