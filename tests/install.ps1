@@ -23,6 +23,7 @@ Assert-Equal (Bar 'time-tracker' 'right = ["drawer", "battery"]') 'right = ["dra
 Assert-Equal (Bar 'time-tracker' 'right = ["battery"]') 'right = ["time-tracker", "battery"]' 'time-tracker first'
 Assert-Equal (Bar 'solaris' 'right = ["wifi"]') 'right = ["wifi", "solaris"]' 'solaris appended'
 Assert-Equal (Bar 'solaris' "right = [`"drawer`"]`r`ndrawer = [`"todo`"]") "right = [`"drawer`"]`r`ndrawer = [`"solaris`", `"todo`"]" 'solaris opens the drawer'
+Assert-Equal (Bar 'claude-usage' 'right = ["wifi"]') 'right = ["wifi", "claude-usage"]' 'claude-usage appended'
 Assert-Equal (Bar 'illigotchi' 'left = ["clock", "workspaces"]') 'left = ["clock", "illigotchi", "workspaces"]' 'illigotchi before workspaces'
 Assert-Equal (Bar 'activity-monitor' "left = [`"memory`", `"clock`"]`nright = [`"cpu`", `"wifi`"]`n") "left = [`"activity-monitor`", `"clock`"]`nright = [`"wifi`"]`n" 'activity-monitor replaces once across sections'
 Assert-Equal (Bar 'calendar-agenda' 'left = ["calendar-agenda"]') 'left = ["calendar-agenda"]' 'calendar-agenda already present'
@@ -88,7 +89,7 @@ try {
     Assert-Throws { Install 'todo' $config } 'multiline bar'
     Assert-Equal (Test-Path (Join-Path $config 'applets')) $false 'nothing published for a complex bar'
 
-    foreach ($name in 'todo', 'dictate', 'time-tracker') {
+    foreach ($name in 'todo', 'dictate', 'time-tracker', 'claude-usage') {
         $config = New-Config $utf8.GetBytes("right = [`"drawer`", `"wifi`"]`ndrawer = [`"volume`"]`n")
         $result = Install $name $config
         foreach ($file in $script:Applets[$name].Files) { Assert-Equal (Test-Path (Join-Path $result.applet $file)) $true "$name/$file" }

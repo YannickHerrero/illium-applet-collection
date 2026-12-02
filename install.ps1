@@ -38,6 +38,10 @@ $script:Applets = @{
         Files = 'applet.toml', 'view.slint', 'icon.svg', 'check.svg', 'plus.svg', 'trash.svg', 'copy.svg', 'todo.ps1', 'README.md'
         Bar   = { param($s) Add-ToDrawer $s 'todo' { param($right) Add-Before $right 'todo' 'claude-usage' } }
     }
+    'claude-usage' = @{
+        Files = 'applet.toml', 'view.slint', 'icon.svg', 'claude-usage.ps1', 'bridge.ps1', 'README.md', 'ICON-SOURCE.md', 'ICON-LICENSE.md'
+        Bar   = { param($s) Add-ToDrawer $s 'claude-usage' { param($right) , ($right + 'claude-usage') } }
+    }
     'dictate' = @{
         Files = 'applet.toml', 'view.slint', 'icon.svg', 'icon-off.svg', 'dictate.ps1', 'README.md'
         Bar   = { param($s) @{ right = (Add-Before (Get-Section $s 'right') 'dictate' 'wifi') } }

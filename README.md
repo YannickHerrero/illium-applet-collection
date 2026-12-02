@@ -2,7 +2,7 @@
 
 Optional, independently installed applets for [Illium](https://github.com/YannickHerrero/illium). This repository does not modify or vendor the Illium engine.
 
-Every applet here runs on Windows alone. The applets that need WSL (herdr, agent orchestrator, Claude usage) live in [illium-wsl](https://github.com/YannickHerrero/illium-wsl).
+Every applet here runs on Windows alone. The applets that need WSL (herdr, agent orchestrator) live in [illium-wsl](https://github.com/YannickHerrero/illium-wsl).
 
 ## Install
 
@@ -58,6 +58,16 @@ The installer backs up the bar and places `illigotchi` before the workspaces wit
 powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 dictate
 ```
 
+## Claude usage
+
+[`claude-usage/`](claude-usage/README.md) displays Claude Code's **account quota** (5-hour and weekly), not context-window fullness or estimated token costs. A PowerShell relay set as Claude Code's statusline writes only quota percentages and reset timestamps to a local snapshot, and hands the input on to the statusline you already had; a PowerShell provider displays it. No tokens, cookies, transcripts or project paths are read or stored.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 claude-usage
+```
+
+The relay is then set by hand in Claude Code's `settings.json`; see its README.
+
 ## Todo
 
 [`todo/`](todo/README.md) is a local task list in the bar: type a task and press Enter, tick it off, delete it, clear the completed ones. The bar icon carries the number still open, and the installer folds it into the drawer when the bar has one. A PowerShell provider owns the list and writes it to a JSON file under `%LOCALAPPDATA%`, outside the watched configuration tree, one whole file at a time. Nothing leaves the machine, and nothing runs between clicks.
@@ -84,7 +94,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 solaris
 
 ## Development
 
-Activity Monitor, Illigotchi and Solaris use Rust 1.89+ to build standalone Windows executables. Calendar Agenda, Dictation, Todo and Time tracker use Windows PowerShell 5.1. All use Slint 1.12.1 views. Keep all generated data and private settings out of Git.
+Activity Monitor, Illigotchi and Solaris use Rust 1.89+ to build standalone Windows executables. Calendar Agenda, Claude usage, Dictation, Todo and Time tracker use Windows PowerShell 5.1. All use Slint 1.12.1 views. Keep all generated data and private settings out of Git.
 
 Installer tests, on Windows:
 
@@ -93,3 +103,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\install.ps1
 ```
 
 Atomic commits must use `YannickHerrero <yannick.herrero@proton.me>`. No remote or publication is configured automatically.
+
+## Attribution
+
+Independent, unofficial integration; not affiliated with Anthropic. Claude is an Anthropic trademark. The Claude silhouette comes from Simple Icons (CC0); see [icon provenance and trademark notice](claude-usage/ICON-SOURCE.md).
